@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+}
+
+group = 'io.github.ganyuke'
+version = '1.0.0'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.4.build.71-alpha'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+jar {
+    manifest.attributes('Main-Class': 'io.github.ganyuke.steptracker.jrny.Export')
+}
+
+tasks.register('conformance', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.github.ganyuke.steptracker.jrny.Conformance'
+}
+
+tasks.named('test') {
+    dependsOn tasks.named('conformance')
+    // The conformance harness is a Java entry point with no test framework dependency.
+    failOnNoDiscoveredTests = false
+}

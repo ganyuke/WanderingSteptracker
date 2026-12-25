@@ -1,0 +1,5 @@
+name: WanderingSteptracker
+version: '${version}'
+main: io.github.ganyuke.steptracker.WanderingSteptracker
+api-version: '26.4'
+description: Records player journeys in JRNY format.
